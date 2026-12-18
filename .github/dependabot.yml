@@ -1,0 +1,10 @@
+# kajisho5/baseline から配布。GitHub Actions のアクションだけを月1回まとめて更新する。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
