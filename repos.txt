@@ -1,0 +1,4 @@
+# 配布先のリポ。1行に1つ、owner/repo で書く。# から後ろはコメント。
+kajisho5/mijikaku
+kajisho5/onsec
+kajisho5/zippeek

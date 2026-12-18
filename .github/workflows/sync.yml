@@ -1,0 +1,32 @@
+# repos.txt の全リポへ、共通の決まりと雛形の差分を PR で出す。マージはしない。
+# Secrets の SYNC_TOKEN が要る（README の「初回だけ」）。
+# いまは手動実行だけ。SYNC_TOKEN の登録後に、rules/ などの変更で自動実行するようにする。
+name: sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  distribute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: SYNC_TOKEN を確かめる
+        run: |
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::Secrets に SYNC_TOKEN が無い。README の「初回だけ」の手順で登録する"
+            exit 1
+          fi
+          gh auth setup-git
+      - name: 配布する
+        run: python3 scripts/distribute.py --work "$RUNNER_TEMP/work" --summary "$GITHUB_STEP_SUMMARY"
