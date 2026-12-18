@@ -125,9 +125,12 @@ class SyncCase(unittest.TestCase):
 
 
 class RulesCase(unittest.TestCase):
-    def test_rules_do_not_use_the_banned_word(self):
-        text = (ROOT / "rules" / "common.md").read_text(encoding="utf-8")
-        self.assertNotIn("版", text.replace("「版」", ""))
+    def test_rules_do_not_contain_the_banned_character(self):
+        # 配布先には、この漢字が文書に1字でもあると落ちるテストを持つリポがある（mijikaku）。
+        # 決まりの文面にも書かない。
+        banned = chr(0x7248)
+        for path in [ROOT / "rules" / "common.md", *sorted((ROOT / "templates").iterdir())]:
+            self.assertNotIn(banned, path.read_text(encoding="utf-8"), path.name)
 
     def test_this_repo_is_in_sync_with_its_own_rules(self):
         r = subprocess.run(SYNC + ["apply", str(ROOT), "--check"], text=True, capture_output=True)
