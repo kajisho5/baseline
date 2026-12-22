@@ -1,8 +1,10 @@
 # baseline
 
-kajisho5 の全リポへ、共通の決まりと設定を配るリポ。
+kajisho5 の全リポへ共通の決まりを配るために作ったリポ。**2026-12-19 に配布を取りやめた。** `sync` ワークフローは実行しない。共通の決まりは、持ち主の Claude の個人設定に置いている。
 
-- 配る文面は `rules/common.md`。ここを変えると、`repos.txt` の全リポへ PR が出る。文面は短く保つ（各リポでセッションのたびに読み込まれるため）。
+下は、仕組みを直すときの決まり。
+
+- 配る文面は `rules/common.md`。文面は短く保つ（各リポでセッションのたびに読み込まれるため）。
 - 配布の本体は `scripts/sync.py`（1リポへの反映）と `scripts/distribute.py`（全リポへ PR）。Python の標準ライブラリだけで書く。
 - 反映の決まりを変えたら `tests/test_sync.py` にケースを足す。`python3 -m unittest discover -s tests -v` が通ってからマージする。
 - 配布先を足すときは `repos.txt` に1行足す。
